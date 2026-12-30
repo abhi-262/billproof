@@ -67,3 +67,9 @@ test('summary escapes spreadsheet formulas and reports invoice minus checkout', 
   assert.ok(output.includes('"118.00","119.00","1.00"'));
 });
 
+test('summary keeps a negative monetary difference numeric', () => {
+  const ledger = csv('A,1,Tea,0902,18,100,0,18,118');
+  const invoice = csv('A,1,Tea,0902,18,100,0,17,117');
+  assert.ok(proof.summaryCsv(proof.reconcile(ledger, invoice)).includes('"118.00","117.00","-1.00"'));
+});
+

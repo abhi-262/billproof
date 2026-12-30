@@ -2,7 +2,7 @@
 
 ## Project
 
-BillProof is a solo build for investigating differences between checkout and GST invoice exports. The initial problem came from the ShopLedger invoice and checkout calculations. All bundled examples are synthetic. The release is `dist/billproof.html`.
+BillProof is a solo build for investigating differences between checkout and GST invoice exports. The motivating case involved mismatched invoice and checkout calculations in a point-of-sale app. All bundled examples are synthetic. The release is `dist/billproof.html`.
 
 ## Lifecycle record
 
@@ -10,7 +10,7 @@ The following eight stage names are the working labels for this project. The cha
 
 | Stage | Work and evidence |
 | --- | --- |
-| Understand | Read ShopLedger pricing, invoice, tax, and reconciliation code. Identified differences in slab selection and discount timing. |
+| Understand | Read point-of-sale pricing, invoice, tax, and reconciliation code. Identified differences in slab selection and discount timing. |
 | Plan | Defined a local comparison workflow and explicit CSV contract in `docs/design.md` and `README.md`. |
 | Build | Created the shared comparison engine, browser workspace, local server, and CLI in `lib/`, `public/`, `server.js`, and `bin/`. |
 | Test | Added Node tests for mixed slabs, capped discounts, missing lines, arithmetic, CSV parsing, and server access in `test/`. |
@@ -21,7 +21,7 @@ The following eight stage names are the working labels for this project. The cha
 
 ## Model and effort record
 
-The coding session identifies the assistant as GPT-6. The actual reasoning-effort setting was not exposed in this session, so no effort level is claimed. The work used repository inspection for understanding, code editing for implementation, and local command execution for verification. Record any future model changes and their observed effort settings here.
+Codex thread metadata reports `gpt-6-luna` with medium reasoning effort. This is the setting observed when recording the pack. No per-stage model or effort changes were recorded. Medium effort supported the implementation and review across the stages. Repository inspection informed the design, code editing built the workflow, and local commands verified the tests and release. Record future model changes and their observed effort settings here.
 
 ## Verification
 
