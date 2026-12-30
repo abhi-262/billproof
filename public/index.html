@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BillProof · GST reconciliation</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/reconcile.js"></script>
+  <script defer src="/demo.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">B</span><span>BillProof</span><span class="brand-tag">Audit workspace</span></div>
+    <span class="privacy"><span class="dot"></span> Local processing</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">GST RECONCILIATION</p>
+        <h1>Trace every billing difference.</h1>
+        <p class="lead">Compare checkout and invoice exports line by line. Find the rate, discount, or amount that needs review.</p>
+      </div>
+      <div class="intro-actions">
+        <button id="import-toggle" class="primary" aria-expanded="false" aria-controls="import-panel">Import CSV files</button>
+        <button id="demo-reset" class="secondary">Load demo</button>
+      </div>
+    </section>
+    <section id="import-panel" class="import-panel" hidden>
+      <h2>Compare two exports</h2>
+      <p>Choose a checkout CSV and an invoice CSV using the same line IDs. Files stay in your browser.</p>
+      <form id="import-form">
+        <label>Checkout export <input id="ledger-file" type="file" accept=".csv,text/csv" required></label>
+        <label>Invoice export <input id="invoice-file" type="file" accept=".csv,text/csv" required></label>
+        <button class="primary" type="submit">Compare files</button>
+      </form>
+      <details><summary>Required CSV columns</summary><p class="schema">order_id, line_id, description, hsn, gst_percent, gross, discount, tax, total</p><p>Amounts are nonnegative INR with up to two decimal places. Use one row per order line.</p></details>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section class="metrics" aria-label="Reconciliation summary">
+      <article class="metric"><span>Orders checked</span><strong id="metric-orders">0</strong><small>Across both exports</small></article>
+      <article class="metric"><span>Matched</span><strong id="metric-matched" class="green">0</strong><small>No differences detected</small></article>
+      <article class="metric"><span>Needs review</span><strong id="metric-flagged" class="amber">0</strong><small>One or more line issues</small></article>
+    </section>
+    <section class="workspace">
+      <div class="section-head">
+        <div><p class="eyebrow">REVIEW QUEUE</p><h2>Order comparison</h2></div>
+        <div class="tools">
+          <label class="filter">Show <select id="filter"><option value="all">All orders</option><option value="flagged">Needs review</option><option value="matched">Matched</option></select></label>
+          <button id="export-csv" class="secondary">Export CSV</button>
+          <button id="export-json" class="secondary">Export evidence</button>
+        </div>
+      </div>
+      <div class="review-grid">
+        <div class="queue" aria-label="Orders">
+          <div class="queue-header"><span>Order</span><span>Invoice difference</span></div>
+          <div id="order-list"></div>
+        </div>
+        <article class="detail" aria-live="polite">
+          <div id="detail-content"></div>
+        </article>
+      </div>
+    </section>
+    <footer>BillProof compares supplied figures. Review flags are prompts for investigation and do not determine tax liability.</footer>
+  </main>
+</body>
+</html>
+
